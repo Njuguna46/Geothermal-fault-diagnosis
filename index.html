@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KenGen Olkaria Fault Diagnostician (A2)</title>
+<meta name="claude:search" content="Interactive 3D digital twin of a geothermal separator, turbine and high-voltage substation. Move sensor sliders or load fault scenarios and watch an MLP classifier and a certainty-factor backward-chaining engine diagnose faults, trip breakers and vent steam, with a 3D explainable-AI panel. Resembles an industrial SCADA training simulator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="aframe.min.js"></script>
+<style>
+:root{--bg:rgba(10,15,26,.88);--fg:#dfe8f5;--ac:#4fd1c5}
+body{margin:0}
+#hud{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 8px);width:230px;padding:8px 10px;background:var(--bg);color:var(--fg);font:12px/1.4 system-ui,sans-serif;border-radius:8px;z-index:9;max-height:90vh;overflow:auto}
+#hud h4{margin:0 0 4px;color:var(--ac);font-size:13px}
+#hud label{display:block;margin-top:4px}#hud input{width:100%}
+#hud button{margin:3px 3px 0 0;padding:3px 6px;font-size:11px;border:0;border-radius:4px;background:#27415f;color:var(--fg);cursor:pointer}
+#st{margin-top:6px;color:#ffd479}
+</style>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="hud"><h4>Sensor Injection HUD</h4><div id="sl"></div><div id="sc"></div><div id="st">Training MLP in Web Worker…</div></div>
+<a-scene renderer="antialias:true" vr-mode-ui="enabled:false">
+ <a-sky color="#0b1220"></a-sky>
+ <a-plane rotation="-90 0 0" width="50" height="50" color="#1b261b"></a-plane>
+ <a-entity position="-6 0 -9">
+  <a-cylinder id="sep" class="probe" data-n="Separator" data-k="P" radius="1" height="3" position="0 1.5 0" color="#8895a7"></a-cylinder>
+  <a-cylinder id="well" class="probe" data-n="Wellhead WH-7" data-k="S" radius=".15" height="4" position="-2.2 2 0" color="#c9a227"></a-cylinder>
+  <a-cylinder rotation="0 0 90" radius=".12" height="2.2" position="-1.1 3.4 0" color="#aaa"></a-cylinder>
+  <a-cone id="vent" steamvent radius-bottom=".1" radius-top=".6" height="2" position="0 4.6 0" color="#fff" material="transparent:true;opacity:0"></a-cone>
+  <a-sphere id="gas" radius="2.4" position="0 2 0" material="color:#9acd32;transparent:true;opacity:0"></a-sphere>
+ </a-entity>
+ <a-entity position="0 0 -9">
+  <a-box class="probe" data-n="Turbine T1" data-k="V" width="3.2" height="1.4" depth="1.4" position="0 .8 0" color="#5b6b82"></a-box>
+  <a-entity id="rotor" turbine position="0 1.2 .8"><a-box width="2" height=".18" depth=".1" color="#ddd"></a-box><a-box width=".18" height="2" depth=".1" color="#ddd"></a-box></a-entity>
+ </a-entity>
+ <a-entity position="6 0 -9">
+  <a-box id="xf" glow class="probe" data-n="Transformer TR-1" data-k="D" width="2.4" height="2.2" depth="1.6" position="0 1.1 0" color="#c26a1b"></a-box>
+ </a-entity>
+ <a-entity position="9.5 0 -9">
+  <a-cylinder radius=".12" height="3" position="0 1.5 0" color="#999"></a-cylinder>
+  <a-entity id="br" breaker position="0 3 0"><a-box width="2" height=".16" depth=".16" position="1 0 0" color="#34c759"></a-box></a-entity>
+ </a-entity>
+ <a-entity position="-3.4 3 -3" rotation="0 20 0">
+  <a-plane width="4.4" height="3.8" color="#0a0f1a" opacity=".88"></a-plane>
+  <a-text id="mlt" position="-2.1 1.8 .02" width="4" wrap-count="44" anchor="left" baseline="top" color="#9fe8d8" value=""></a-text>
+  <a-entity id="bars" position="-1.6 -1.7 .02"></a-entity>
+ </a-entity>
+ <a-entity position="3.4 3 -3" rotation="0 -20 0">
+  <a-plane width="4.8" height="3.8" color="#0a0f1a" opacity=".88"></a-plane>
+  <a-text id="trt" position="-2.3 1.8 .02" width="4.5" wrap-count="54" anchor="left" baseline="top" color="#ffd479" value=""></a-text>
+ </a-entity>
+ <a-entity position="0 5.6 -5">
+  <a-plane width="5.6" height="2.3" color="#0a0f1a" opacity=".88"></a-plane>
+  <a-text id="rkt" position="-2.7 1.05 .02" width="5.2" wrap-count="70" anchor="left" baseline="top" color="#c3b1ff" value=""></a-text>
+ </a-entity>
+ <a-entity camera look-controls wasd-controls position="0 1.6 3"></a-entity>
+ <a-entity cursor="rayOrigin:mouse" raycaster="objects:.probe"></a-entity>
+</a-scene>
+
+</body>
+</html>

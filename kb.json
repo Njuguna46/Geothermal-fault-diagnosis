@@ -1,0 +1,291 @@
+{
+ "rules": [
+  {
+   "id": "R1",
+   "ifs": [
+    "pL",
+    "ml_scale"
+   ],
+   "then": "hyp_scale",
+   "cf": 0.8
+  },
+  {
+   "id": "R2",
+   "ifs": [
+    "ml_scale"
+   ],
+   "then": "hyp_scale",
+   "cf": 0.6
+  },
+  {
+   "id": "R3",
+   "ifs": [
+    "pL"
+   ],
+   "then": "hyp_scale",
+   "cf": 0.3
+  },
+  {
+   "id": "R4",
+   "ifs": [
+    "vH",
+    "ml_bear"
+   ],
+   "then": "hyp_bear",
+   "cf": 0.85
+  },
+  {
+   "id": "R5",
+   "ifs": [
+    "vC"
+   ],
+   "then": "hyp_bear",
+   "cf": 0.7
+  },
+  {
+   "id": "R6",
+   "ifs": [
+    "vH",
+    "pH"
+   ],
+   "then": "hyp_bear",
+   "cf": 0.5
+  },
+  {
+   "id": "R7",
+   "ifs": [
+    "ml_bear"
+   ],
+   "then": "hyp_bear",
+   "cf": 0.5
+  },
+  {
+   "id": "R8",
+   "ifs": [
+    "dH",
+    "ml_xfmr"
+   ],
+   "then": "hyp_xfmr",
+   "cf": 0.85
+  },
+  {
+   "id": "R9",
+   "ifs": [
+    "dC"
+   ],
+   "then": "hyp_xfmr",
+   "cf": 0.8
+  },
+  {
+   "id": "R10",
+   "ifs": [
+    "dH"
+   ],
+   "then": "hyp_xfmr",
+   "cf": 0.4
+  },
+  {
+   "id": "R11",
+   "ifs": [
+    "ml_xfmr"
+   ],
+   "then": "hyp_xfmr",
+   "cf": 0.5
+  },
+  {
+   "id": "R12",
+   "ifs": [
+    "sH",
+    "ml_h2s"
+   ],
+   "then": "hyp_h2s",
+   "cf": 0.85
+  },
+  {
+   "id": "R13",
+   "ifs": [
+    "sC"
+   ],
+   "then": "hyp_h2s",
+   "cf": 0.8
+  },
+  {
+   "id": "R14",
+   "ifs": [
+    "sH"
+   ],
+   "then": "hyp_h2s",
+   "cf": 0.4
+  },
+  {
+   "id": "R15",
+   "ifs": [
+    "ml_h2s"
+   ],
+   "then": "hyp_h2s",
+   "cf": 0.5
+  },
+  {
+   "id": "R16",
+   "ifs": [
+    "pC"
+   ],
+   "then": "hyp_overpress",
+   "cf": 0.8
+  },
+  {
+   "id": "R17",
+   "ifs": [
+    "pH",
+    "ml_h2s"
+   ],
+   "then": "hyp_overpress",
+   "cf": 0.3
+  },
+  {
+   "id": "R18",
+   "ifs": [
+    "hyp_xfmr",
+    "dC"
+   ],
+   "then": "hyp_cascade",
+   "cf": 0.7
+  },
+  {
+   "id": "R19",
+   "ifs": [
+    "hyp_bear",
+    "vC"
+   ],
+   "then": "hyp_cascade",
+   "cf": 0.6
+  },
+  {
+   "id": "R20",
+   "ifs": [
+    "hyp_overpress",
+    "hyp_bear"
+   ],
+   "then": "hyp_cascade",
+   "cf": 0.6
+  },
+  {
+   "id": "R21",
+   "ifs": [
+    "hyp_xfmr"
+   ],
+   "then": "act_trip_breaker",
+   "cf": 0.9
+  },
+  {
+   "id": "R22",
+   "ifs": [
+    "hyp_cascade"
+   ],
+   "then": "act_trip_breaker",
+   "cf": 0.85
+  },
+  {
+   "id": "R23",
+   "ifs": [
+    "hyp_bear"
+   ],
+   "then": "act_trip_turbine",
+   "cf": 0.8
+  },
+  {
+   "id": "R24",
+   "ifs": [
+    "hyp_overpress"
+   ],
+   "then": "act_open_relief",
+   "cf": 0.9
+  },
+  {
+   "id": "R25",
+   "ifs": [
+    "hyp_scale"
+   ],
+   "then": "act_clean",
+   "cf": 0.6
+  },
+  {
+   "id": "R26",
+   "ifs": [
+    "hyp_h2s"
+   ],
+   "then": "act_isolate_wellhead",
+   "cf": 0.85
+  },
+  {
+   "id": "R27",
+   "ifs": [
+    "hyp_h2s",
+    "sC"
+   ],
+   "then": "act_evac",
+   "cf": 0.9
+  },
+  {
+   "id": "R28",
+   "ifs": [
+    "hyp_overpress",
+    "hyp_h2s"
+   ],
+   "then": "act_isolate_wellhead",
+   "cf": 0.9
+  },
+  {
+   "id": "R29",
+   "ifs": [
+    "hyp_cascade"
+   ],
+   "then": "act_trip_turbine",
+   "cf": 0.8
+  }
+ ],
+ "actions": {
+  "act_trip_breaker": [
+   1,
+   "TRIP breaker CB-1"
+  ],
+  "act_isolate_wellhead": [
+   1,
+   "ISOLATE wellhead WH-7"
+  ],
+  "act_evac": [
+   1,
+   "H2S EVACUATE alarm"
+  ],
+  "act_trip_turbine": [
+   2,
+   "TRIP turbine T1"
+  ],
+  "act_open_relief": [
+   2,
+   "OPEN relief valve RV-2"
+  ],
+  "act_clean": [
+   4,
+   "SCHEDULE silica cleaning"
+  ]
+ },
+ "hypotheses": [
+  "hyp_scale",
+  "hyp_bear",
+  "hyp_xfmr",
+  "hyp_h2s",
+  "hyp_overpress",
+  "hyp_cascade"
+ ],
+ "fopl": {
+  "act_trip_breaker": "FOPL: Tripped(CB1) => not Energized(TR1)",
+  "act_trip_turbine": "FOPL: Tripped(T1) => Isolated(steam,T1)",
+  "act_open_relief": "FOPL: Pressure(s)>Max => Open(RV2)"
+ },
+ "default_belief": {
+  "grid_stable": 0.9,
+  "retract_threshold": 0.5
+ },
+ "conflict_resolution": "priority(1<2<4) then CF; suppress p4 when p<=2 fires"
+}
